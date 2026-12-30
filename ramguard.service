@@ -1,0 +1,13 @@
+[Unit]
+Description=Ask to kill the biggest app when RAM runs low
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+# The number is the RAM limit in percent. After changing it, run: make install
+ExecStart=%h/.local/bin/ramguard -n 90
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target
